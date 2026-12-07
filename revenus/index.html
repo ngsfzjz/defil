@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0F1115">
+<meta name="robots" content="noindex,nofollow">
+<title>Espace créateur</title>
+<style>
+@font-face{font-family:RT;src:url(fonts/IT-Regular.woff) format('woff');font-weight:400;font-display:block}
+@font-face{font-family:RT;src:url(fonts/IT-Medium.woff) format('woff');font-weight:500;font-display:block}
+@font-face{font-family:RT;src:url(fonts/IT-SemiBold.woff) format('woff');font-weight:600;font-display:block}
+@font-face{font-family:RF;src:url(fonts/ID-Regular.woff) format('woff');font-weight:400;font-display:block}
+@font-face{font-family:RF;src:url(fonts/ID-Medium.woff) format('woff');font-weight:500;font-display:block}
+@font-face{font-family:RF;src:url(fonts/ID-SemiBold.woff) format('woff');font-weight:600;font-display:block}
+@font-face{font-family:RF;src:url(fonts/ID-Bold.woff) format('woff');font-weight:700;font-display:block}
+:root{--bg:#0F1115;--side:#0C0E11;--card:#181B21;--line:#2A2F38;--ink:#F2F2F0;--mut:#9AA0A6;--cy:#3CC6D4;--gr:#3FB27F;--grbg:#1E332F}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+body{font-family:RF,"Inter Display",Inter,-apple-system,"SF Pro Text","Segoe UI",sans-serif;font-feature-settings:"tnum" 1,"cv11" 1;color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:50%;top:50%;width:1180px;height:820px;transform-origin:0 0;background:var(--bg);overflow:hidden}
+.a{position:absolute}
+svg.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* sidebar */
+#side{left:0;top:0;width:175px;height:820px;background:var(--side);border-right:1px solid var(--line)}
+.logo{left:22px;top:32px;width:24px;height:24px;border-radius:7px;background:var(--cy)}
+.logo::after{content:"";position:absolute;left:7px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--bg)}
+.brand{left:54px;top:33px;font-size:15px;font-weight:600;line-height:22px;white-space:nowrap}
+.nav{left:14px;width:148px;height:36px;border-radius:8px;display:flex;align-items:center;gap:13px;padding-left:11px;font-size:14.6px;font-weight:500;color:#C9CCD1;white-space:nowrap}
+.nav.on{background:var(--card);color:var(--ink)}.nav.on svg{color:var(--cy)}
+.solde{left:14px;top:650px;width:148px;height:129px;border-radius:10px;background:var(--card);border:1px solid var(--line);padding:16px 14px 0}
+.solde small{display:block;font-size:12px;color:var(--mut)}
+.solde b{display:block;font-size:22.5px;font-weight:600;margin-top:4px;white-space:nowrap}
+.solde i{position:absolute;left:14px;right:14px;bottom:21px;height:31px;border-radius:7px;background:var(--cy);color:var(--bg);font:600 13px/31px RF,sans-serif;text-align:center;font-style:normal}
+/* header */
+.h1{left:205px;top:24px;font-size:27px;font-weight:700;line-height:34px;letter-spacing:-.3px}
+.h2{left:205px;top:60px;font-size:13px;color:var(--mut);font-family:RT,Inter,sans-serif}
+.per{left:830px;top:32px;width:151px;height:33px;border-radius:17px;border:1px solid var(--line);background:#13161B;font-size:13.5px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:9px}
+.bell{left:1044px;top:32px;width:33px;height:33px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+.badge{position:absolute;right:-6px;top:-6px;min-width:15px;height:15px;border-radius:8px;background:#E5484D;color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;padding:0 3px;transform:scale(0)}
+.me{left:1092px;top:32px;width:34px;height:34px;border-radius:50%;background:linear-gradient(140deg,#4FD3E0,#2AA9B8);color:#0F1115;font-size:15px;font-weight:700;display:grid;place-items:center}
+/* main card */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+#main{left:205px;top:88px;width:946px;height:451px}
+.lab{display:flex;align-items:center;gap:8px;font-size:17px;color:var(--mut)}
+#lab,.prev,.solde small,.yl,.xl{font-family:RT,Inter,sans-serif}
+.lab .dot{width:7px;height:7px;border-radius:50%;background:var(--gr)}
+#big{left:235px;top:137px;font-size:106px;font-weight:700;line-height:106px;letter-spacing:-4px;color:var(--cy);text-shadow:0 0 28px #3CC6D455;white-space:nowrap}
+#big .g{display:inline-block;width:10px}
+#pct{top:173px;height:38px;border-radius:19px;background:var(--grbg);color:var(--gr);font-size:22px;font-weight:600;display:flex;align-items:center;gap:8px;padding:0 18px 0 14px;white-space:nowrap}
+.prev{left:237px;top:257px;font-size:15.5px;color:var(--mut)}.prev b{color:var(--ink);font-weight:600}
+.yl{width:60px;left:223px;text-align:right;font-size:12.5px;color:var(--mut);line-height:14px;white-space:nowrap}
+.xl{font-size:12.5px;color:var(--mut);transform:translateX(-50%);top:512px}
+#chart{left:0;top:0;width:1180px;height:820px;overflow:visible;pointer-events:none}
+#tip{left:998px;top:325px;width:98px;height:31px;border-radius:6px;background:var(--ink);color:#1C1B19;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:5px;box-shadow:0 6px 18px #0008;white-space:nowrap}
+#tip span{color:#6B6F76}#tip b{font-weight:600}
+/* notifications */
+.nt{left:853px;width:275px;height:55px;border-radius:10px;background:#1C1F25;border:1px solid var(--line);box-shadow:0 10px 24px #0007;display:flex;align-items:center;padding:0 15px 0 14px;gap:11px}
+.nt .ci{width:29px;height:29px;border-radius:50%;background:var(--grbg);color:var(--gr);display:grid;place-items:center;flex:none}
+.nt .tx{flex:1;line-height:1.25}.nt .tx b{display:block;font-size:14.5px;font-weight:600}.nt .tx small{font-size:12px;color:var(--mut)}
+.nt .am{font-size:17px;font-weight:700;color:var(--gr);white-space:nowrap}
+/* metric cards */
+.mc{top:556px;width:304px;height:230px;overflow:hidden}
+.mc .lab{position:absolute;left:24px;top:22px}
+.mc .lab svg{color:var(--mut)}
+.mc .v{position:absolute;left:23px;top:600px;font-size:54px;font-weight:600;letter-spacing:0;font-feature-settings:normal;line-height:57px;white-space:nowrap}
+.mc .bd{position:absolute;left:24px;top:116px;height:24px;border-radius:12px;background:var(--grbg);color:var(--gr);font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:5px;padding:0 10px 0 8px;white-space:nowrap}
+.mc svg.sp{position:absolute;left:0;bottom:0;width:304px;height:68px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <linearGradient id="gfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3CC6D4" stop-opacity=".28"/><stop offset="1" stop-color="#3CC6D4" stop-opacity="0"/></linearGradient>
+  <filter id="glow" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ </defs>
+ <symbol id="euro" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.3 5.6a3 3 0 1 0 0 4.8M5 7.2h4M5 8.9h4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+ <symbol id="up" viewBox="0 0 16 16"><path d="M8 13V3M3.8 7.2 8 3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div id="stage">
+ <div class="a" id="side">
+  <div class="a logo"></div><div class="a brand">Espace créateur</div>
+  <div class="a nav on" style="top:92px"><svg class="ic" viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>Tableau de bord</div>
+  <div class="a nav" style="top:134px"><svg class="ic" viewBox="0 0 16 16"><rect x="2" y="2.5" width="12" height="11" rx="1.6"/><path d="M6.6 5.8v4.4L10 8z" fill="currentColor" stroke-width="1"/></svg>Contenus</div>
+  <div class="a nav" style="top:176px"><svg class="ic" viewBox="0 0 16 16"><path d="M2 14h12M4.5 11.5V8M8 11.5V4M11.5 11.5V6.5"/></svg>Statistiques</div>
+  <div class="a nav" style="top:217px"><svg class="ic" viewBox="0 0 16 16"><rect x="1.8" y="3.5" width="12.4" height="9" rx="1.6"/><path d="M1.8 6.8h12.4M4.5 10h2.5"/></svg>Revenus</div>
+  <div class="a nav" style="top:260px"><svg class="ic" viewBox="0 0 16 16"><circle cx="6" cy="5.5" r="2.5"/><path d="M1.8 13.5c.4-2.4 2.1-3.7 4.2-3.7s3.8 1.3 4.2 3.7M10.5 3.2a2.4 2.4 0 0 1 0 4.6M12 9.9c1.3.4 2 1.6 2.2 3.6"/></svg>Communauté</div>
+  <div class="a nav" style="top:302px"><svg class="ic" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.6v1.8M8 12.6v1.8M1.6 8h1.8M12.6 8h1.8M3.5 3.5l1.3 1.3M11.2 11.2l1.3 1.3M3.5 12.5l1.3-1.3M11.2 4.8l1.3-1.3"/></svg>Paramètres</div>
+  <div class="a solde"><small>Solde disponible</small><b id="solde">0&#8239;€</b><i>Retirer</i></div>
+ </div>
+
+ <div class="a h1">Tableau de bord</div>
+ <div class="a h2">Bonjour, B</div>
+ <div class="a per">28 derniers jours <svg class="ic" viewBox="0 0 16 16" style="width:12px;height:12px"><path d="M4 6l4 4 4-4"/></svg></div>
+ <div class="a bell"><svg class="ic" viewBox="0 0 16 16" style="width:17px;height:17px"><path d="M4 11.5V7.2a4 4 0 0 1 8 0v4.3l1.2 1.3H2.8zM6.6 14.2a1.5 1.5 0 0 0 2.8 0"/></svg><span class="badge" id="bdg">1</span></div>
+ <div class="a me">B</div>
+
+ <div class="a card" id="main"></div>
+ <div class="a lab" id="lab" style="left:236px;top:116px"><span class="dot"></span>Revenus ce mois-ci</div>
+ <div class="a" id="big">0<i class="g"></i>€</div>
+ <div class="a" id="pct"><svg width="18" height="18"><use href="#up"/></svg><span>2&#8239;340&#8239;%</span></div>
+ <div class="a prev" id="prev">Période précédente : <b>594&#8239;€</b></div>
+ <div id="axes"></div>
+ <svg class="a" id="chart" viewBox="0 0 1180 820">
+  <g id="grid"></g>
+  <path id="area" fill="url(#gfill)"/>
+  <path id="lineg" fill="none" stroke="#3CC6D4" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+  <line id="vline" x1="1117" x2="1117" y1="304" y2="499" stroke="#9AA0A6" stroke-opacity=".6" stroke-dasharray="3 4"/>
+  <circle id="ring" r="13" fill="#3CC6D4" fill-opacity=".18"/>
+  <circle id="dot" r="6" fill="#0F1115" stroke="#3CC6D4" stroke-width="3.2"/>
+ </svg>
+ <div class="a" id="tip"><span>J28</span><b>2&#8239;000&#8239;€</b></div>
+ <div id="nts"></div>
+
+ <div class="a card mc" id="m0" style="left:205px"><div class="lab"><svg class="ic" viewBox="0 0 16 16"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg>Vues</div><div class="v" style="top:46px">0</div><div class="bd"><svg width="13" height="13"><use href="#up"/></svg>1&#8239;980&#8239;%</div><svg class="sp" viewBox="0 0 304 68"><path class="sa" fill="url(#gfill)"/><path class="sl" fill="none" stroke="#3CC6D4" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+ <div class="a card mc" id="m1" style="left:526px"><div class="lab"><svg class="ic" viewBox="0 0 16 16"><circle cx="6.2" cy="5.5" r="2.5"/><path d="M1.8 13.5c.4-2.4 2.1-3.7 4.4-3.7 1.4 0 2.6.5 3.4 1.4M12.5 8.2v4.6M10.2 10.5h4.6"/></svg>Nouveaux abonnés</div><div class="v" style="top:46px">+0</div><div class="bd"><svg width="13" height="13"><use href="#up"/></svg>3&#8239;120&#8239;%</div><svg class="sp" viewBox="0 0 304 68"><path class="sa" fill="url(#gfill)"/><path class="sl" fill="none" stroke="#3CC6D4" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+ <div class="a card mc" id="m2" style="left:847px"><div class="lab"><svg class="ic" viewBox="0 0 16 16"><use href="#euro"/></svg>Revenu / jour</div><div class="v" style="top:46px">0 €</div><div class="bd"><svg class="ic" viewBox="0 0 16 16" style="width:13px;height:13px"><path d="M8 2l1.8 3.7 4 .6-2.9 2.8.7 4L8 11.2 4.4 13.1l.7-4L2.2 6.3l4-.6z"/></svg>Record</div><svg class="sp" viewBox="0 0 304 68"><path class="sa" fill="url(#gfill)"/><path class="sl" fill="none" stroke="#3CC6D4" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+</div>
+
+<script>
+{
+const NB='\u202F';
+const REV=[2,3,2,4,3,5,4,6,8,15,40,95,160,240,310,380,450,520,610,700,820,950,1100,1260,1420,1600,1790,2000];
+const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,NB);
+const $=id=>document.getElementById(id);
+const clamp=x=>Math.max(0,Math.min(1,x));
+const eQ=x=>1-(1-x)*(1-x), eC=x=>1-Math.pow(1-x,3), eB=x=>{const c=1.7,y=x-1;return 1+(c+1)*y*y*y+c*y*y;};
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+
+/* monotone cubic sampling */
+function mono(ys,N){const n=ys.length,d=[],m=[];for(let i=0;i<n-1;i++)d.push(ys[i+1]-ys[i]);
+ m[0]=d[0];m[n-1]=d[n-2];for(let i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:(d[i-1]+d[i])/2;
+ for(let i=0;i<n-1;i++){if(d[i]===0){m[i]=m[i+1]=0;continue;}const a=m[i]/d[i],b=m[i+1]/d[i],s=a*a+b*b;if(s>9){const k=3/Math.sqrt(s);m[i]=k*a*d[i];m[i+1]=k*b*d[i];}}
+ const out=[];for(let k=0;k<=N;k++){const x=k/N*(n-1),i=Math.min(n-2,Math.floor(x)),t=x-i,t2=t*t,t3=t2*t;
+  out.push([x/(n-1),(2*t3-3*t2+1)*ys[i]+(t3-2*t2+t)*m[i]+(-2*t3+3*t2)*ys[i+1]+(t3-t2)*m[i+1]]);}return out;}
+
+/* main chart geometry */
+const X0=297,X1=1117,Y0=499,Y1=304;
+const MP=mono(REV,540).map(([u,v])=>[X0+u*(X1-X0),Y0-v/2000*(Y0-Y1)]);
+let g='',ax='';
+[0,500,1000,1500,2000].forEach(v=>{const y=Y0-v/2000*(Y0-Y1);g+=`<line x1="${X0}" x2="${X1}" y1="${y}" y2="${y}" stroke="#2A2F38" stroke-dasharray="${v?'2 5':''}" stroke-width="1"/>`;ax+=`<div class="a yl" style="top:${y-7}px">${v?fmt(v)+NB+'€':'0'}</div>`;});
+[1,7,14,21,28].forEach(j=>{ax+=`<div class="a xl" style="left:${X0+(j-1)/27*(X1-X0)}px">J${j}</div>`;});
+$('grid').innerHTML=g;$('axes').innerHTML=ax;
+const pathOf=(pts)=>'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
+
+/* sparklines */
+const SP=[REV.map((v,i)=>v*.97+(i>12?Math.sin(i*1.3)*25:0)),REV.map((v,i)=>v+(i>11?(i%2?-38:42)*(i/28):0)),REV];
+const spPts=SP.map(a=>{const mx=Math.max(...a);return mono(a,160).map(([u,v])=>[2+u*300,66-Math.max(0,v)/mx*62]);});
+
+/* notifications */
+const NT=[['J26 · il y a 2 min','+1'+NB+'600'],['J27 · il y a 1 min','+1'+NB+'790'],['J28 · à l’instant','+2'+NB+'000']];
+$('nts').innerHTML=NT.map((n,i)=>`<div class="a nt" id="n${i}"><div class="ci"><svg width="16" height="16"><use href="#euro"/></svg></div><div class="tx"><b>Paiement reçu</b><small>${n[0]}</small></div><div class="am">${n[1]}${NB}€</div></div>`).join('');
+const NTIME=[1.5,1.95,2.3],NTOP=[101,165,229];
+
+const bigEl=$('big'),pct=$('pct');
+function render(t){
+ const k0=eC(seg(t,0,.3));
+ $('main').style.opacity=k0;$('lab').style.opacity=k0;$('prev').style.opacity=eC(seg(t,.2,.45));
+ $('axes').style.opacity=$('grid').style.opacity=eC(seg(t,.15,.4));
+ const cu=eQ(seg(t,.3,1.5)),nIdx=Math.max(1,Math.round(cu*(MP.length-1)));
+ const pts=MP.slice(0,nIdx+1),tip=pts[pts.length-1];
+ $('lineg').setAttribute('d',t<.3?'':pathOf(pts));
+ $('area').setAttribute('d',t<.3?'':pathOf(pts)+`L${tip[0]} ${Y0}L${X0} ${Y0}Z`);
+ const dv=t>=.3;$('dot').style.opacity=$('ring').style.opacity=dv?1:0;
+ $('dot').setAttribute('cx',tip[0]);$('dot').setAttribute('cy',tip[1]);
+ const pr=t>1.5?(1+.35*Math.sin((t-1.5)*4)):1;$('ring').setAttribute('cx',tip[0]);$('ring').setAttribute('cy',tip[1]);$('ring').setAttribute('r',13*pr);
+ $('vline').style.opacity=eC(seg(t,1.9,2.15));
+ const bv=14497*eC(seg(t,.3,1.9));
+ bigEl.innerHTML=(fmt(bv)+NB+'€').replace(/\u202F/g,'<i class="g"></i>');$('solde').textContent=fmt(bv)+NB+'€';
+ bigEl.style.opacity=eC(seg(t,.15,.35));
+ const pk=seg(t,1.9,2.15);pct.style.left=(bigEl.offsetLeft+bigEl.offsetWidth+21)+'px';pct.style.opacity=eC(pk);pct.style.transform=`scale(${.85+.15*eB(pk)})`;
+ const tk=seg(t,1.9,2.15);$('tip').style.opacity=eC(tk);$('tip').style.transform=`translateY(${(1-eC(tk))*8}px)`;
+ /* notifications: newest on top */
+ let shown=0;NTIME.forEach((s,i)=>{if(t>=s)shown=i+1;});
+ NT.forEach((_,i)=>{const el=$('n'+i);const ap=eC(seg(t,NTIME[i],NTIME[i]+.3));
+  const slot=shown-1-i; /* 0 = top */
+  let y=NTOP[Math.max(0,slot)];
+  if(slot>0){const prevSlotY=NTOP[slot-1];const push=eC(seg(t,NTIME[shown-1],NTIME[shown-1]+.3));y=prevSlotY+(NTOP[slot]-prevSlotY)*push;}
+  el.style.top=y+'px';el.style.opacity=t<NTIME[i]?0:ap;el.style.transform=`translateY(${(1-ap)*-10}px) scale(${.97+.03*ap})`;});
+ const b=$('bdg');b.textContent=shown;b.style.transform=`scale(${shown?eB(seg(t,NTIME[shown-1],NTIME[shown-1]+.25)):0})`;
+ /* metric cards */
+ const mk=eC(seg(t,.4,1.9));
+ ['m0','m1','m2'].forEach((id,i)=>{const c=$(id),ck=eC(seg(t,.15+i*.08,.45+i*.08));c.style.opacity=ck;c.style.transform=`translateY(${(1-ck)*12}px)`;
+  const v=c.querySelector('.v');
+  if(i===0)v.textContent=t>=1.8?'2,3'+NB+'M':fmt(2300000*mk);
+  if(i===1)v.textContent='+'+fmt(48200*mk);
+  if(i===2)v.textContent=fmt(2000*mk)+NB+'€';
+  const bk=seg(t,1.9,2.15);const bd=c.querySelector('.bd');bd.style.opacity=eC(bk);bd.style.transform=`scale(${.85+.15*eB(bk)})`;
+  const sp=spPts[i],n=Math.max(1,Math.round(mk*(sp.length-1))),pp=sp.slice(0,n+1),e=pp[pp.length-1];
+  c.querySelector('.sl').setAttribute('d',t<.4?'':pathOf(pp));c.querySelector('.sa').setAttribute('d',t<.4?'':pathOf(pp)+`L${e[0]} 68L2 68Z`);});
+}
+
+/* fit stage to screen */
+function fit(){const s=Math.min(innerWidth/1180,innerHeight/820),st=$('stage');st.style.transform=`scale(${s}) translate(-50%,-50%)`;st.style.left='50%';st.style.top='50%';st.style.transformOrigin='0 0';st.style.transform=`translate(-${590*s}px,-${410*s}px) scale(${s})`;}
+addEventListener('resize',fit);fit();
+
+/* playback: tap anywhere to play once, then hold the last frame */
+const END=2.7,h=location.hash.slice(1);
+const speed=h.includes('lent')?0.6:1;
+let start=null,raf=0;
+function loop(now){const t=(now-start)/1000*speed;render(Math.min(t,END));if(t<END)raf=requestAnimationFrame(loop);}
+function play(){cancelAnimationFrame(raf);start=performance.now();raf=requestAnimationFrame(loop);}
+const AT=h.match(/at([\d.]+)/),T0=h.includes('fin')?END:(AT?+AT[1]:0);
+render(T0);
+addEventListener('pointerdown',play);
+addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')play();});
+if(h.includes('auto'))setTimeout(play,1500);
+document.fonts&&document.fonts.ready.then(()=>{if(!start)render(T0);});
+}
+</script>
+</body>
+</html>
