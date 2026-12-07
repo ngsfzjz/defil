@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex,nofollow">
+<title>Défil</title>
+<meta name="claude:search" content="Maquette d'une application fictive de vidéos courtes nommée Défil, en plein écran vertical pour téléphone. On fait défiler des publications photo et vidéo, on aime, on ouvre les commentaires et on en écrit. Fond noir, colonne d'actions à droite, légende en bas, comme un fil de réseau social vertical. Accessoire de tournage pour une vidéo étudiante.">
+<style>
+/* VOICE: a believable phone app, calm and native, nothing that winks at the viewer
+   IDEA: a fictional short-video app ("Défil") filmed on a real phone
+   PICTURE: each post fills the screen; UI floats over it
+   COLOUR and TYPE: black app chrome, white text, red heart, lemon brand mark; system UI font
+   LAYOUT: vertical snap feed above a bottom nav, right action rail, caption bottom-left */
+:root{color-scheme:dark;--nav:54px;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);--red:#FE2C55;--brand:#FFE14D}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden;overscroll-behavior:none}
+body{font:15px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+svg.i{width:1em;height:1em;fill:currentColor;display:block}
+#app{position:relative;height:100%;max-width:440px;margin:0 auto;background:#000;overflow:hidden}
+@media (min-width:600px){body{background:#111}#app{height:min(100%,920px);top:50%;transform:translateY(-50%);border-radius:28px;box-shadow:0 0 0 10px #222}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21.2s-7.6-4.6-9.7-9.3C.9 8.7 2.9 4.7 6.7 4.4c2.2-.2 4 1 5.3 2.9 1.3-1.9 3.1-3.1 5.3-2.9 3.8.3 5.8 4.3 4.4 7.5-2.1 4.7-9.7 9.3-9.7 9.3z"/></symbol>
+ <symbol id="bubble" viewBox="0 0 24 24"><path d="M12 2.8C6.3 2.8 1.8 6.7 1.8 11.6c0 2.7 1.4 5.1 3.6 6.7l-.7 3.6 4.4-2.3c.9.2 1.9.3 2.9.3 5.7 0 10.2-3.9 10.2-8.8S17.7 2.8 12 2.8zM7.3 13a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8zm4.7 0a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8zm4.7 0a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8z"/></symbol>
+ <symbol id="mark" viewBox="0 0 24 24"><path d="M6.2 2.8h11.6c.8 0 1.4.6 1.4 1.4v17.3L12 16.9l-7.2 4.6V4.2c0-.8.6-1.4 1.4-1.4z"/></symbol>
+ <symbol id="share" viewBox="0 0 24 24"><path d="M13.6 3.6 22.4 12l-8.8 8.4v-5.1c-5.6 0-9.4 1.7-12 5.4.9-5.6 4.4-10.3 12-11.4z"/></symbol>
+ <symbol id="note" viewBox="0 0 24 24"><path d="M9 3.5v11.1a3.6 3.6 0 1 0 2 3.2V8.3l8-1.8v6.1a3.6 3.6 0 1 0 2 3.2V1.9z"/></symbol>
+ <symbol id="search" viewBox="0 0 24 24"><path d="M10.5 3a7.5 7.5 0 0 1 6 12l4.6 4.6-1.5 1.5-4.6-4.6A7.5 7.5 0 1 1 10.5 3zm0 2.1a5.4 5.4 0 1 0 0 10.8 5.4 5.4 0 0 0 0-10.8z"/></symbol>
+ <symbol id="home" viewBox="0 0 24 24"><path d="M12 2.5 22 10.4V21a1 1 0 0 1-1 1h-6v-6.5H9V22H3a1 1 0 0 1-1-1V10.4z"/></symbol>
+ <symbol id="compass" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm4.2 3.8-2.3 6.1-6.1 2.3 2.3-6.1z"/></symbol>
+ <symbol id="inbox" viewBox="0 0 24 24"><path d="M3 4h18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v.3l8 5.4 8-5.4V6zm16 2.7-8 5.4-8-5.4V18h16z"/></symbol>
+ <symbol id="user" viewBox="0 0 24 24"><path d="M12 2.5a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6zm0 11.3c5 0 9 2.6 9 6.1V22H3v-2.1c0-3.5 4-6.1 9-6.1z"/></symbol>
+ <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4.5v15L7 15H3zm13.6.2 1.4-1.4 2 2 2-2 1.4 1.4-2 2 2 2-1.4 1.4-2-2-2 2-1.4-1.4 2-2z"/></symbol>
+ <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4.5v15L7 15H3zm12.5-1.8a6.5 6.5 0 0 1 0 9.6l-1.4-1.4a4.5 4.5 0 0 0 0-6.8zm2.8-2.8a10.5 10.5 0 0 1 0 15.2l-1.4-1.4a8.5 8.5 0 0 0 0-12.4z"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m5.6 4.2 6.4 6.4 6.4-6.4 1.4 1.4-6.4 6.4 6.4 6.4-1.4 1.4-6.4-6.4-6.4 6.4-1.4-1.4 6.4-6.4-6.4-6.4z"/></symbol>
+ <symbol id="send" viewBox="0 0 24 24"><path d="M2.5 20.5 22 12 2.5 3.5l.1 6.6L15 12 2.6 13.9z"/></symbol>
+ <symbol id="hollow" viewBox="0 0 24 24"><path d="M12 21.2s-7.6-4.6-9.7-9.3C.9 8.7 2.9 4.7 6.7 4.4c2.2-.2 4 1 5.3 2.9 1.3-1.9 3.1-3.1 5.3-2.9 3.8.3 5.8 4.3 4.4 7.5-2.1 4.7-9.7 9.3-9.7 9.3zm0-2.4c2.1-1.4 6.2-4.5 7.6-7.7.8-1.9-.3-4.4-2.5-4.6-1.6-.1-2.9 1-4.3 3.1h-1.6C9.8 7.5 8.5 6.4 6.9 6.5c-2.2.2-3.3 2.7-2.5 4.6 1.4 3.2 5.5 6.3 7.6 7.7z"/></symbol>
+</svg>
+
+<div id="app">
+<style>
+.top{position:absolute;z-index:20;left:0;right:0;top:0;padding:calc(var(--st) + 10px) 14px 18px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:linear-gradient(#0007,#0000);pointer-events:none}
+.top>*{pointer-events:auto}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.4px;display:flex;align-items:center;gap:6px}
+.logo b{width:20px;height:20px;border-radius:6px;background:var(--brand);color:#111;display:grid;place-items:center;font-size:13px}
+.tabs{display:flex;gap:18px;font-weight:600;font-size:16.5px}
+.tabs span{opacity:.62;padding-bottom:6px;position:relative}
+.tabs span.on{opacity:1}
+.tabs span.on::after{content:"";position:absolute;left:50%;bottom:0;width:26px;height:3px;border-radius:2px;background:#fff;transform:translateX(-50%)}
+.top .s{justify-self:end;font-size:25px}
+</style>
+<div class="top">
+ <div class="logo" id="logo"><b>D</b>Défil</div>
+ <div class="tabs"><span>Abonnements</span><span class="on">Pour vous</span></div>
+ <svg class="i s"><use href="#search"/></svg>
+</div>
+
+<style>
+#feed{position:absolute;left:0;right:0;top:0;bottom:calc(var(--nav) + var(--sb));overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}
+#feed::-webkit-scrollbar{display:none}
+.post{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#000}
+.bg{position:absolute;inset:-40px;background:center/cover no-repeat;filter:blur(28px) brightness(.55);transform:scale(1.1)}
+.car{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.car img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;-webkit-user-drag:none}
+.pill{position:absolute;top:calc(var(--st) + 58px);right:12px;background:#0008;border-radius:10px;padding:2px 8px;font-size:12px;font-weight:600}
+.dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:5px}
+.dots i{width:5px;height:5px;border-radius:50%;background:#fff6}.dots i.on{background:#fff}
+.post video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.txt{position:absolute;inset:0;display:grid;place-items:center;padding:40px 70px 120px 28px;font-size:27px;font-weight:700;line-height:1.25;text-align:center;text-wrap:balance}
+.shade{position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(#0000,#0009);pointer-events:none}
+.side{position:absolute;top:0;right:0;bottom:0;width:34%;background:linear-gradient(to left,#0006,#0000);pointer-events:none}
+.mute{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);background:#0009;border-radius:22px;padding:8px 14px;display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;white-space:nowrap;transition:opacity .3s}
+.mute svg{font-size:20px}
+.prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:#fff3}.prog i{display:block;height:100%;width:0;background:#fffd}
+</style>
+<div id="feed"></div>
+
+<style>
+.rail{position:absolute;right:8px;bottom:18px;width:56px;display:flex;flex-direction:column;align-items:center;gap:16px;z-index:5}
+.av{position:relative;width:48px;height:48px;border-radius:50%;border:1.5px solid #fff;background:#333 center/cover;margin-bottom:6px;display:grid;place-items:center;font-weight:800;font-size:15px}
+.av .plus{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:15px;font-weight:700;line-height:1}
+.act{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12.5px;font-weight:600;text-shadow:0 0 3px #000c,0 1px 2px #0009;cursor:pointer}
+.act svg{font-size:35px;filter:drop-shadow(0 0 2px #0009) drop-shadow(0 1px 3px #0006)}
+.act.liked svg{color:var(--red)}
+.act.pop svg{animation:pop .35s ease}
+@keyframes pop{40%{transform:scale(1.28)}}
+.act.saved svg{color:#FACE15}
+.disc{width:44px;height:44px;border-radius:50%;background:radial-gradient(#333 30%,#111 31%);display:grid;place-items:center;animation:spin 5s linear infinite;margin-top:4px}
+.disc i{width:24px;height:24px;border-radius:50%;background:center/cover}
+@keyframes spin{to{transform:rotate(360deg)}}
+.meta{position:absolute;left:12px;right:78px;bottom:16px;z-index:5;text-shadow:0 0 3px #000b,0 1px 2px #0008}
+.meta .u{font-weight:700;font-size:16px}
+.meta .u small{font-weight:400;opacity:.75;font-size:13.5px}
+.meta p{margin:5px 0 8px;font-size:14.5px}
+.meta p b{font-weight:700}
+.meta .snd{display:flex;align-items:center;gap:6px;font-size:13.5px;white-space:nowrap;overflow:hidden}
+.meta .snd svg{flex:none;font-size:14px}
+.burst{position:absolute;z-index:6;font-size:96px;color:var(--red);pointer-events:none;animation:burst .8s ease forwards}
+@keyframes burst{0%{transform:translate(-50%,-50%) scale(.3) rotate(-12deg);opacity:0}20%{transform:translate(-50%,-50%) scale(1.15) rotate(-8deg);opacity:1}70%{opacity:1}100%{transform:translate(-50%,-120%) scale(1) rotate(-8deg);opacity:0}}
+</style>
+
+<style>
+.nav{position:absolute;left:0;right:0;bottom:0;height:calc(var(--nav) + var(--sb));padding-bottom:var(--sb);background:#000;border-top:1px solid #ffffff14;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;z-index:30}
+.nav div{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;opacity:.7}
+.nav div.on{opacity:1}
+.nav svg{font-size:25px}
+.nav .add{opacity:1}
+.nav .add span{width:44px;height:29px;border-radius:9px;background:#fff;color:#000;display:grid;place-items:center;font-size:24px;font-weight:600;box-shadow:-3px 0 0 var(--brand),3px 0 0 #4DD8FF}
+</style>
+<nav class="nav">
+ <div class="on"><svg class="i"><use href="#home"/></svg>Accueil</div>
+ <div><svg class="i"><use href="#compass"/></svg>Découvrir</div>
+ <div class="add"><span>+</span></div>
+ <div><svg class="i"><use href="#inbox"/></svg>Messages</div>
+ <div><svg class="i"><use href="#user"/></svg>Profil</div>
+</nav>
+
+<style>
+.veil{position:absolute;inset:0;z-index:40;background:#0000;pointer-events:none;transition:background .25s}
+.veil.on{background:#0006;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;height:72%;z-index:41;background:#fff;color:#161823;border-radius:14px 14px 0 0;display:flex;flex-direction:column;transform:translateY(102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);user-select:text}
+.sheet.on{transform:none}
+.sh{position:relative;text-align:center;font-weight:700;font-size:14px;padding:16px 40px 10px}
+.sh button{position:absolute;right:10px;top:10px;border:0;background:none;color:#161823;font-size:22px;padding:4px;cursor:pointer}
+.list{flex:1;overflow-y:auto;padding:4px 14px 10px;overscroll-behavior:contain}
+.cm{display:grid;grid-template-columns:36px 1fr 30px;gap:10px;padding:9px 0}
+.cm.new{animation:drop .35s ease}
+@keyframes drop{from{opacity:0;transform:translateY(-14px)}}
+.ca{width:36px;height:36px;border-radius:50%;background:#ccc center/cover;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px}
+.cn{font-size:13px;color:#8a8b91;font-weight:600}
+.cn em{font-style:normal;color:var(--red);font-weight:700}
+.ct{font-size:15px;margin:2px 0 3px;word-wrap:break-word}
+.cmeta{font-size:12.5px;color:#8a8b91}
+.cl{display:flex;flex-direction:column;align-items:center;font-size:12px;color:#8a8b91;padding-top:6px}
+.cl svg{font-size:17px}
+.inp{display:flex;align-items:center;gap:10px;padding:10px 12px calc(10px + var(--sb));border-top:1px solid #0000001a;background:#fff}
+.inp .ca{width:32px;height:32px;flex:none}
+.inp input{flex:1;border:0;background:#f1f1f2;border-radius:20px;padding:10px 14px;font:16px/1.2 inherit;color:#161823;outline:none}
+.inp button{border:0;background:none;color:var(--red);font-size:26px;padding:2px;cursor:pointer;opacity:.35}
+.inp button.ok{opacity:1}
+</style>
+<div class="veil" id="veil"></div>
+<section class="sheet" id="sheet" aria-label="Commentaires">
+ <div class="sh"><span id="ccount"></span><button id="closeBtn" aria-label="Fermer"><svg class="i"><use href="#close"/></svg></button></div>
+ <div class="list" id="list"></div>
+ <form class="inp" id="form" autocomplete="off">
+  <div class="ca" style="background-image:url(m/zoe.jpg)"></div>
+  <input id="txt" placeholder="Ajouter un commentaire…" enterkeyhint="send">
+  <button id="sendBtn" aria-label="Publier"><svg class="i"><use href="#send"/></svg></button>
+ </form>
+</section>
+</div>
+
+<script>
+{
+const ME={name:'zoe.dessine',av:'m/zoe.jpg'};
+const pal=['#E8743B','#2B4C9B','#1F6F5C','#B23A48','#6B5B95','#3E8E7E','#C08A2D','#4A6FA5','#8E5572','#5B8C5A'];
+const P=[
+ {id:'zoe',type:'img',imgs:['m/c5.jpg','m/c1.jpg','m/c3.jpg'],user:'zoe.dessine',name:'Zoé',av:'m/zoe.jpg',when:'il y a 2 j',
+  cap:'Nouvelle illu de C 🌸 Trois ans que je la dessine et je l’aime toujours autant <b>#illustration</b> <b>#oc</b> <b>#dessin</b> <b>#art</b>',
+  snd:'son original – zoe.dessine',likes:37,lk:'37',c:'2',s:'3',sh:'1',
+  com:[['mimi.croque','trop beau 🥹','1 j',1],['julien_dssn','ton trait a tellement évolué !','2 j',0]]},
+ {id:'chat',type:'img',imgs:['m/cat1.jpg','m/cat2.jpg','m/cat3.jpg'],user:'zoe.dessine',name:'Zoé',av:'m/zoe.jpg',when:'il y a 5 j',
+  cap:'Elle a 3 mois et elle règne déjà sur l’appart 😼 <b>#chaton</b> <b>#chat</b> <b>#cute</b>',
+  snd:'son original – zoe.dessine',likes:1243,lk:'1,2 k',c:'86',s:'54',sh:'31',
+  com:[['camille.rsx','MAIS ELLE EST TROP CHOU 😭','5 j',48],['theo_m','les yeux… je suis mort','5 j',31],['ines.dlr','je veux la même','4 j',22],['petitbiscuit','bébé !!!','4 j',17],['lou.lou','le chat > tout le reste','4 j',12],['marius.ok','elle a un nom ?','3 j',9],['sarah.pxl','j’étais pas prête pour autant de mignonnerie','3 j',8],['nono_34','abonnée pour le chat 😂','2 j',6]]},
+ {id:'f1',type:'txt',bgc:'#1F6F5C',text:'Lundi, 8 h 12.<br>Troisième café ☕<br>Toujours pas réveillé.',user:'marius.ok',name:'marius',when:'il y a 6 h',
+  cap:'la vie étudiante en vrai <b>#lundi</b>',snd:'son original – marius.ok',likes:842,lk:'842',c:'23',s:'5',sh:'4',
+  com:[['ines.dlr','pareil 😩','5 h',3],['theo_m','seulement trois ?','4 h',2]]},
+ {id:'f2',type:'txt',bgc:'#E8743B',text:'POV : tu ouvres l’appli « juste 5 minutes »<br>et il est 2 h du matin',user:'nuit.blanche',name:'nuit blanche',when:'il y a 1 j',
+  cap:'on se reconnaît 🫠 <b>#pov</b> <b>#relatable</b>',snd:'son original – nuit.blanche',likes:18900,lk:'18,9 k',c:'412',s:'1 203',sh:'2 870',
+  com:[['lou.lou','c’est moi en ce moment même','1 j',214],['petitbiscuit','arrête de m’espionner','1 j',156]]},
+ {id:'b',type:'vid',src:'m/d.mp4',poster:'m/d_poster.jpg',user:'loop.studio',name:'Loop Studio',avText:'LS',when:'il y a 3 j',
+  cap:'Elle a enfin trouvé son meilleur ami 🐾✨ <b>#anime</b> <b>#ia</b> <b>#cute</b> <b>#tendance</b>',
+  snd:'son original – loop.studio',likes:287400,lk:'287,4 k',c:'4 812',s:'31,2 k',sh:'12,9 k',
+  com:[['camille.rsx','trop mignon !!','3 j',2104],['theo_m','TROP MIGNONNE 😭😭','3 j',1532],['sarah.pxl','c’est fait avec quel logiciel ?','3 j',988],['nono_34','le chat 🥺','2 j',870],['ines.dlr','la qualité de dingue','2 j',641],['lou.lou','elle existe en vrai ce perso ?','2 j',402],['mimi.croque','tuto stp 🙏','2 j',377],['julien_dssn','abonné direct','1 j',251],['petitbiscuit','trop mignon 😍','1 j',198],['marius.ok','je l’ai regardée 10 fois','1 j',120]],
+  flood:true},
+ {id:'f3',type:'txt',bgc:'#2B4C9B',text:'Pâtes au citron en 10 minutes 🍋<br>La recette en commentaire',user:'lea.cuisine',name:'Léa',when:'il y a 4 j',
+  cap:'le plat des soirs de flemme <b>#recette</b> <b>#etudiant</b>',snd:'son original – lea.cuisine',likes:3402,lk:'3 402',c:'97',s:'860',sh:'143',
+  com:[['camille.rsx','testé ce soir, validé','3 j',12]]}
+];
+const FLOOD=['trop mignon !!','TROP MIGNON 😍','trop mignonne 😭','troooop mignon','mignon ++','c’est trop mignon','trop chou 🥹','trop mignon j’en peux plus','mais trop mignon 😭😭','TROP MIGNONNE','trop mignon 💕','mignonnn','c’est tellement mignon','trop trop mignon','mdr trop mignon','trop mignon le chat aussi','aaaah trop mignon','j’adore 😍','trop mignon wsh','trop cute 🥺'];
+const NAMES=['emma.lfv','lucas_rbt','chloe.mtp','hugo.dsn','lina.zz','nathan_vx','jade.bln','noah.gt','manon.pk','tom_rj','alice.vr','enzo.lb','rose.dlc','adam.ms','lea.bht','jules_fx','clara.nn','leo.drm','mila.st','sacha.ap'];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const av=(u,i)=>u.av?`style="background-image:url(${u.av})"`:`style="background:${pal[i%pal.length]}"`;
+const icon=(id)=>`<svg class="i"><use href="#${id}"/></svg>`;
+
+const feed=document.getElementById('feed');
+feed.innerHTML=P.map((p,k)=>{
+ let media='';
+ if(p.type==='img') media=`<div class="bg" style="background-image:url(${p.imgs[0]})"></div><div class="car">${p.imgs.map(s=>`<img src="${s}" alt="" draggable="false">`).join('')}</div>${p.imgs.length>1?`<div class="pill">1/${p.imgs.length}</div>`:''}<div class="shade"></div><div class="side"></div>${p.imgs.length>1?`<div class="dots">${p.imgs.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}`;
+ if(p.type==='txt') media=`<div class="bg" style="inset:0;filter:none;transform:none;background:${p.bgc}"></div><div class="txt">${p.text}</div><div class="shade"></div>`;
+ if(p.type==='vid') media=`<div class="bg" style="background-image:url(${p.poster})"></div><video src="${p.src}" poster="${p.poster}" muted loop playsinline webkit-playsinline preload="auto"></video><div class="shade"></div><div class="mute">${icon('mute')}Touchez pour activer le son</div><div class="prog"><i></i></div>`;
+ const a=p.av?`<div class="av" style="background-image:url(${p.av})"><span class="plus">+</span></div>`:`<div class="av" style="background:${p.avText?'linear-gradient(135deg,#3CC6D4,#1d5f9a)':pal[k]}">${esc(p.avText||p.name[0].toUpperCase())}<span class="plus">+</span></div>`;
+ return `<article class="post" id="${p.id}" data-k="${k}">
+  <div class="media">${media}</div>
+  <div class="rail">${a}
+   <div class="act like">${icon('heart')}<span>${p.lk}</span></div>
+   <div class="act com">${icon('bubble')}<span>${p.c}</span></div>
+   <div class="act save">${icon('mark')}<span>${p.s}</span></div>
+   <div class="act">${icon('share')}<span>${p.sh}</span></div>
+   <div class="disc"><i style="${p.av?`background-image:url(${p.av})`:`background:${p.avText?'#3CC6D4':pal[k]}`}"></i></div>
+  </div>
+  <div class="meta"><div class="u">${esc(p.name)} <small>· ${esc(p.when)}</small></div><p>${p.cap}</p><div class="snd">${icon('note')}<span>${esc(p.snd)}</span></div></div>
+ </article>`;}).join('');
+
+const fmt=n=>n<10000?String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' '):(n<1e6?(n/1000).toFixed(1).replace('.',',').replace(',0','')+' k':(n/1e6).toFixed(1).replace('.',',')+' M');
+function like(post,force){
+ const p=P[post.dataset.k],b=post.querySelector('.like');
+ const on=force||!b.classList.contains('liked');
+ if(on===b.classList.contains('liked')) return;
+ b.classList.toggle('liked',on);b.classList.remove('pop');void b.offsetWidth;if(on)b.classList.add('pop');
+ const n=p.likes+(on?1:0);
+ b.querySelector('span').textContent=p.likes<1000?String(n):p.lk;
+}
+
+let lastTap=0,tapTimer=null;
+feed.addEventListener('click',e=>{
+ const post=e.target.closest('.post');if(!post)return;
+ if(e.target.closest('.like')) return like(post);
+ if(e.target.closest('.save')){const s=e.target.closest('.save');s.classList.toggle('saved');return;}
+ if(e.target.closest('.com')) return openSheet(+post.dataset.k);
+ if(e.target.closest('.rail,.meta')) return;
+ const now=Date.now();
+ if(now-lastTap<300){clearTimeout(tapTimer);lastTap=0;
+  const r=post.getBoundingClientRect(),h=document.createElement('div');
+  h.className='burst';h.innerHTML=icon('heart');h.style.left=(e.clientX-r.left)+'px';h.style.top=(e.clientY-r.top)+'px';
+  post.appendChild(h);setTimeout(()=>h.remove(),850);like(post,true);return;}
+ lastTap=now;
+ const v=post.querySelector('video');
+ if(v) tapTimer=setTimeout(()=>{v.muted=!v.muted;const m=post.querySelector('.mute');m.style.opacity=v.muted?1:0;v.play().catch(()=>{});},300);
+});
+
+document.querySelectorAll('.car').forEach(c=>c.addEventListener('scroll',()=>{
+ const i=Math.round(c.scrollLeft/c.clientWidth),post=c.closest('.post');
+ post.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j===i));
+ const pill=post.querySelector('.pill');if(pill)pill.textContent=(i+1)+'/'+c.children.length;
+ post.querySelector('.bg').style.backgroundImage=`url(${c.children[i].getAttribute('src')})`;
+},{passive:true}));
+
+const io=new IntersectionObserver(es=>es.forEach(en=>{
+ const v=en.target.querySelector('video');if(!v)return;
+ if(en.isIntersecting&&en.intersectionRatio>.6){v.currentTime=0;v.play().catch(()=>{});}else v.pause();
+}),{root:feed,threshold:[0,.6,1]});
+document.querySelectorAll('.post').forEach(p=>io.observe(p));
+document.querySelectorAll('video').forEach(v=>v.addEventListener('timeupdate',()=>{
+ const bar=v.closest('.post').querySelector('.prog i');if(v.duration)bar.style.width=(v.currentTime/v.duration*100)+'%';
+}));
+
+const sheet=document.getElementById('sheet'),veil=document.getElementById('veil'),list=document.getElementById('list'),cc=document.getElementById('ccount'),txt=document.getElementById('txt'),send=document.getElementById('sendBtn');
+let cur=null,total=0,floodT=null;
+const row=(c,i,isNew)=>`<div class="cm${isNew?' new':''}"><div class="ca" ${c.av?`style="background-image:url(${c.av})"`:`style="background:${pal[i%pal.length]}"`}>${c.av?'':esc(c.u[0].toUpperCase())}</div><div><div class="cn">${esc(c.u)}${c.me?' <em>· Vous</em>':''}</div><div class="ct">${esc(c.t)}</div><div class="cmeta">${esc(c.w)} · Répondre</div></div><div class="cl">${icon('hollow')}<span>${c.n||''}</span></div></div>`;
+const setCount=()=>{cc.textContent=fmt(total)+' commentaires';};
+function openSheet(k){
+ cur=P[k];clearTimeout(floodT);
+ total=parseInt(cur.c.replace(/\s/g,''),10)||cur.com.length;setCount();
+ list.innerHTML=cur.com.map((c,i)=>row({u:c[0],t:c[1],w:c[2],n:c[3]},i)).join('');
+ list.scrollTop=0;sheet.classList.add('on');veil.classList.add('on');
+}
+function closeSheet(){sheet.classList.remove('on');veil.classList.remove('on');clearTimeout(floodT);txt.blur();}
+document.getElementById('closeBtn').addEventListener('click',closeSheet);
+veil.addEventListener('click',closeSheet);
+txt.addEventListener('input',()=>send.classList.toggle('ok',txt.value.trim()!==''));
+document.getElementById('form').addEventListener('submit',e=>{
+ e.preventDefault();const t=txt.value.trim();if(!t||!cur)return;
+ list.insertAdjacentHTML('afterbegin',row({u:ME.name,t,w:'à l’instant',av:ME.av,me:1},0,1));
+ txt.value='';send.classList.remove('ok');total++;setCount();list.scrollTop=0;
+ if(cur.flood){let n=0;const go=()=>{if(n++>=34)return;
+  const i=Math.floor(Math.random()*NAMES.length);
+  list.insertAdjacentHTML('afterbegin',row({u:NAMES[i],t:FLOOD[Math.floor(Math.random()*FLOOD.length)],w:'à l’instant'},i,1));
+  total++;setCount();list.scrollTop=0;floodT=setTimeout(go,160+Math.random()*240);};
+  floodT=setTimeout(go,700);}
+});
+
+function jump(){const h=location.hash.slice(1);const el=h&&document.getElementById(h);if(el&&el.classList.contains('post'))feed.scrollTo({top:el.offsetTop,behavior:'instant'});}
+addEventListener('hashchange',jump);requestAnimationFrame(jump);
+
+document.getElementById('logo').addEventListener('click',()=>{
+ const d=document.documentElement;
+ try{if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen().catch(()=>{});else if(document.exitFullscreen)document.exitFullscreen();}catch(e){}
+});
+}
+</script>
+</body>
+</html>
